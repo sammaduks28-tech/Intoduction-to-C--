@@ -29,9 +29,15 @@ using namespace std;
 int dayNum = 1;
 int currentZombies = 10;
 
+int day3Zombies = 0;
+int day2Zombies = 0;
+int day1Zombies = 0;
+
+
 void printIntro();
 void dailyZombies();
 void dangerRating();
+int recentZombies();
 
 
 int main() {
@@ -39,6 +45,7 @@ int main() {
     printIntro();
     dailyZombies();
     dangerRating();
+    recentZombies();
 
 return 0;
 }
@@ -69,4 +76,13 @@ void dangerRating(){
   else {
     cout <<"Extreme zombie presence: Danger level fatal."<<endl;
   }
+}
+
+int recentZombies(){
+  day3Zombies = day2Zombies;
+  day2Zombies = day1Zombies;
+  day1Zombies = currentZombies;
+
+  cout <<"Over the past 3 days, you've seen about "<< day1Zombies + day2Zombies + day3Zombies <<"zombies."<<endl;
+  return day1Zombies + day2Zombies + day3Zombies;
 }
