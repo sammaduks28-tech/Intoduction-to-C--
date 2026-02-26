@@ -26,14 +26,19 @@
 #include <iostream>
 using namespace std;
 
-// Function declarations go here...
+int dayNum = 1;
+int currentZombies = 10;
+
 void printIntro();
+void dailyZombies();
+
 
 int main() {
     cout << "=== SPRING BREAK ZOMBIE SURVIVAL HELPER ===" << endl;
     printIntro();
+    dailyZombies();
 
-    return 0;
+return 0;
 }
 
 void printIntro(){
@@ -41,4 +46,10 @@ void printIntro(){
   cout <<"But suddenly, zombieoutbreak sirens start blaring!!"<<endl;
   cout <<"You decide to track zombie sightings and estimate your chance of survival."<<endl;
   cout <<"Let's begin!\n"<<endl;
+}
+
+void dailyZombies(){
+  //Zombies start at 10, at the end of the day, there will be 12 zombies
+  currentZombies *= 1.2;
+  cout <<"Zombies seen on Day 1 "<< dayNum << "is: "<<currentZombies <<endl;
 }
