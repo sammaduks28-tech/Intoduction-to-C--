@@ -31,12 +31,14 @@ int currentZombies = 10;
 
 void printIntro();
 void dailyZombies();
+void dangerRating();
 
 
 int main() {
     cout << "=== SPRING BREAK ZOMBIE SURVIVAL HELPER ===" << endl;
     printIntro();
     dailyZombies();
+    dangerRating();
 
 return 0;
 }
@@ -52,4 +54,19 @@ void dailyZombies(){
   //Zombies start at 10, at the end of the day, there will be 12 zombies
   currentZombies *= 1.2;
   cout <<"Zombies seen on Day 1 "<< dayNum << "is: "<<currentZombies <<endl;
+}
+
+void dangerRating(){
+  if (currentZombies <= 20){
+    cout <<"Light zombie presence: Danger level low."<<endl;
+  }
+  else if (currentZombies <= 50){
+    cout <<"Moderate zombie presence: Danger level moderate."<<endl;
+  }
+  else if (currentZombies <= 100){
+    cout <<"High zombie presence: Danger level high."<<endl;
+  }
+  else {
+    cout <<"Extreme zombie presence: Danger level fatal."<<endl;
+  }
 }
